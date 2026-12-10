@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "An empty indexing type gives an empty score sum where the strategy hypotheses are satisfiable. Coefficients may all be zero.",
+      "clause": "finite-linear-task",
+      "conclusion": "The triple sum gives the same real functional on both strategy classes, with identical coefficients and outcome indexing.",
+      "definitions": "The function taskValue sums the product of each coefficient c b x y and probability p b x y in the stated index order.",
+      "dependencies": "Target lines 61–62 use the finite sum and real multiplication. Lines 66–67 and 79–80 bind and reuse precisely this functional.",
+      "hypotheses": "The finite type instances provide the indexing of the three sums. The coefficients are arbitrary real numbers.",
+      "nonvacuity": "Nonempty finite types admit arbitrary real coefficients, including those selecting correct guesses in a discrimination task.",
+      "quantifiers": "The proposition quantifies over all finite input, setting and outcome types and every real coefficient array before choosing any comparator.",
+      "scope_and_credit": "The linear functional is Eq. (10) in Section III, p. 3 of Roch i Carceller and Tavakoli’s arXiv:2510.27473v1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Energy zero is included and enforces vacuum weight one. Energy one half is excluded by the strict upper inequality.",
+      "clause": "energy-interval",
+      "conclusion": "The comparison obligation holds for every parameter satisfying both inequalities in the preregistered low-energy formulation.",
+      "definitions": "The hypotheses 0 ≤ ω and ω < 1 / 2 specify the low-energy interval used in the fixed archive formulation.",
+      "dependencies": "Target lines 67, 72 and 78 connect the quantified energy parameter to both per-input vacuum constraints.",
+      "hypotheses": "The same real parameter is used for both models. The assisted and unassisted population bounds appear as separate clauses.",
+      "nonvacuity": "The allowed interval contains zero and 288/625. One-dimensional vacuum messages realize the energy hypothesis throughout it.",
+      "quantifiers": "The real energy parameter is universally quantified before the local dimensions and the two strategy choices.",
+      "scope_and_credit": "The strict cutoff is specified in TrureTuring issue #17895 and the problem archive, lines 21–23. The paper’s Section VI asks the general task question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "NeZero dA permits the vacuum coordinate. When dB is zero the shared vector’s squared norm is an empty sum, so normalization is impossible.",
+      "clause": "shared-pure-state-unitaries-and-joint-measurements",
+      "conclusion": "For each b, x and y, unitaryProb is the real expectation of the joint effect in the encoded state. Positivity makes the expression in the manuscript real.",
+      "definitions": "A vector indexed by the Cartesian product of finite bases represents the shared pure state. The Kronecker product gives local encoding and the conjugate quadratic form gives the Born probability.",
+      "dependencies": "Target lines 7–29 use matrix positivity, the unitary group, the tensor identity and conjugation. The target binds these data at lines 68–71.",
+      "hypotheses": "The squared component norms of the shared vector sum to one. The unitary-group type constrains each U x, and joint effects are positive semidefinite with identity sum.",
+      "nonvacuity": "With both dimensions one and a singleton outcome, a unit scalar state, the identity unitary and the identity POVM satisfy the strategy predicate.",
+      "quantifiers": "The assisted data are universally quantified. Alice’s unitary depends on x, and one joint POVM is required for each y.",
+      "scope_and_credit": "Section II A, Eqs. (1)–(2), gives the joint encoding and Born rule. Section IV A, Eq. (19), specializes the channel to a local unitary on a shared pure state.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero energy all the norm lies on the Alice-vacuum slice. The inequality allows equality with the required vacuum population.",
+      "clause": "assisted-vacuum-population",
+      "conclusion": "For each x the finite sum over all Bob basis coordinates must be at least one minus the chosen energy bound.",
+      "definitions": "Summing the squared norm at joint coordinates (0,j) gives the vacuum population after tracing out the original Bob subsystem.",
+      "dependencies": "The sum uses encoded at Target lines 18–21. Target lines 32–34 define the population and line 72 imposes its lower bound.",
+      "hypotheses": "The zero basis coordinate exists because dA is nonzero. The unitary construction preserves the normalization of the joint vector.",
+      "nonvacuity": "A product state supported on Alice’s vacuum, encoded by identity unitaries, has population one for every input.",
+      "quantifiers": "The population lower bound must hold for every input x under the same energy parameter.",
+      "scope_and_credit": "This is the pure-state coordinate form of the transmitted-subsystem restriction in Section II A, Eq. (3), p. 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The Hilbert space is complete and can have any dimension. The discrete index types can be arbitrary, using summable weights and zero-weight padding of ensembles.",
+      "clause": "unassisted-strategy",
+      "conclusion": "QCStrategy specifies the prepare-and-measure witness class. Each effect depends on Bob’s setting and the shared draw, and each preparation depends on Alice’s input and the shared draw.",
+      "definitions": "The shared distribution depends only on l. A unit-vector ensemble represents each density message. Bounded complex-linear positive effects form Bob’s POVM for each l and y.",
+      "dependencies": "Target lines 38–45 use the complex inner product, completeness, HasSum and bounded positive operators. Lines 73–77 bind the witness data.",
+      "hypotheses": "The vacuum and all ensemble vectors are unit vectors. Shared and conditional weights are nonnegative and each distribution has sum one. Measurement effects sum to identity.",
+      "nonvacuity": "A one-dimensional complex message space with unit vacuum, singleton random and ensemble indices and a deterministic measurement gives a valid QC strategy when an outcome is available.",
+      "quantifiers": "A Hilbert space, vacuum, two index types, all weights and all effects are existentially chosen for the given task and assisted strategy.",
+      "scope_and_credit": "The QC model is given in Section II B, Eqs. (4)–(5). The archive gives the density-message ensemble presentation and arbitrary complex Hilbert space at lines 62–69.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero-weight terms contribute zero. A deterministic shared draw or pure message reduces the corresponding average to a single term.",
+      "clause": "unassisted-born-probability",
+      "conclusion": "The formula is the ensemble expansion of the trace probability in Eq. (4), with the same settings and outcome indexing.",
+      "definitions": "The real Born expectation of N l y b in the unit vector ψ l x k is weighted by the ensemble coefficient and then by the classical shared coefficient.",
+      "dependencies": "Target lines 48–52 define the iterated sums. Positivity and normalization in lines 42–45 make the weighted expectations summable.",
+      "hypotheses": "The witness predicate supplies nonnegative summable weights, unit vectors and positive effects with sum identity.",
+      "nonvacuity": "With a singleton output and identity effect the expectation in each unit vector is one, and both normalized averages give probability one.",
+      "quantifiers": "The probability is defined for every outcome, input and setting. The outer sum runs over the shared draw and the inner sum runs over the selected message ensemble.",
+      "scope_and_credit": "Roch i Carceller and Tavakoli define the QC trace formula in Section II B, Eq. (4), p. 2. The ensemble expansion preserves mixed messages.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Unit vectors give overlap squared between zero and one. At ω equal to zero the averaged vacuum probability must be one.",
+      "clause": "unassisted-vacuum-population",
+      "conclusion": "The double average is at least one minus ω for each x. The energy constraint applies to the average over both distributions.",
+      "definitions": "For each component the vacuum probability is the norm squared of its complex inner product with the unit vacuum vector.",
+      "dependencies": "Target lines 55–58 compute the iterated average, under the weight and unit-vector conditions of lines 42–44. Line 78 applies the required inequality.",
+      "hypotheses": "The shared distribution and each message ensemble are normalized. The same vacuum and the same energy parameter are used for all inputs of the comparator.",
+      "nonvacuity": "Using only vacuum states makes the average one for every input and is admissible even at zero energy.",
+      "quantifiers": "The comparator must meet the vacuum bound for every Alice input, after summing over the shared draw and ensemble component.",
+      "scope_and_credit": "The formula corresponds to Section II B, Eq. (5), p. 3. The inner ensemble sum expands the vacuum population of each mixed message.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The same-task score inequality admits ties. Empty finite domains retain the usual finite-sum conventions and impossible POVM hypotheses are vacuous.",
+      "clause": "universal-domination-question",
+      "conclusion": "The target asks for the positive universal claim with assisted score less than or equal to unassisted score. Equality is sufficient.",
+      "definitions": "The conclusion uses the same taskValue functional on the joint unitary Born distribution and the shared-randomness QC Born distribution.",
+      "dependencies": "Target lines 65–80 use both probability functions, both vacuum functions and the common finite linear task value. The source review concerns that fixed positive proposition.",
+      "hypotheses": "The assisted strategy satisfies its validity and inputwise energy assumptions. The existential witness must satisfy its own validity and inputwise energy conjuncts.",
+      "nonvacuity": "The admissible strategies are nonempty for ordinary finite tasks with at least one outcome. The fixed four-message instance has a valid assisted strategy and a strict score gap.",
+      "quantifiers": "For every finite task, permitted energy and admissible assisted strategy, there exists a QC strategy chosen after those universally quantified data.",
+      "scope_and_credit": "Section VI, p. 9, asks the general question. Result 4 addresses bit transmission. TrureTuring later supplies the negation of the archived low-energy proposition.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "35c81f4028b2590734ce5809c04c149efa73aa03849fb80f354c346a1a1cbf8f",
+  "repository": "lean4human/L4H-20261210-041646-1A4B-energy-restricted-unitary-encoding",
+  "reviewer_operation": "site-review-7QnNNupqTBEno6i2KeUVE0BnWjrgGuGzCGW-ylZXDl0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement’s finite score, energy interval, local-unitary strategy, joint Born probability, transmitted vacuum bound, QC witness class, QC Born probability, averaged QC vacuum bound and final quantified comparison are each anchored in README and Target. The energy interval and finite-dimensional assisted formulation follow the registered archive reading of the Section VI question. Paper equations (1)–(5), (10) and (19) support the model, task and encoding. The manuscript’s explicit score inequality and question agree with the positive Lean proposition.",
+  "source_digest": "b76294f2bcf98c5aaa92a7504004f92fe6825f1c81497fdaef6144701dd5831b",
+  "target_id": "proposition"
+}
