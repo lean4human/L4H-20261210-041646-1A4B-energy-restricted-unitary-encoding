@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-041646-1A4B-energy-restricted-unitary-encoding",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $X,Y,B$ be finite sets of Alice's inputs, Bob's measurement settings and Bob's possible outcomes, respectively. For any real coefficients $c_{bxy}$, the linear communication task has score\n$$\nW(p)=\\sum_{b\\in B}\\sum_{x\\in X}\\sum_{y\\in Y}c_{bxy}\\,p(b\\mid x,y).\n$$\nFix an energy bound $0\\leq\\omega<1/2$. In the entanglement-assisted model, Alice encodes her input with a local unitary applied to her share of a finite-dimensional shared pure state and sends that system to Bob. Bob measures both subsystems. Each transmitted message has vacuum population at least $1-\\omega$.\n\nFor every such task, energy bound and entanglement-assisted unitary strategy, does there exist a quantum prepare-and-measure strategy without shared entanglement, with shared classical randomness allowed, satisfying the same per-input energy bound and achieving a score at least as high?",
+          "title": "Roch i Carceller–Tavakoli question on unitary encoding in energy-restricted quantum communication",
+          "value": "The question tests whether the no-advantage result for one-bit transmission extends to general linear tasks in the low-energy regime. A refutation establishes that shared entanglement can be a communication resource even with reversible local encoding and a strict vacuum-population constraint."
+        },
+        "zh": {
+          "statement": "设 $X,Y,B$ 分别为 Alice 的输入、Bob 的测量设置和 Bob 的可能输出所构成的有限集合。对任意实系数 $c_{bxy}$，线性通信任务的分数定义为\n$$\nW(p)=\\sum_{b\\in B}\\sum_{x\\in X}\\sum_{y\\in Y}c_{bxy}\\,p(b\\mid x,y).\n$$\n固定能量上界 $0\\leq\\omega<1/2$。在纠缠辅助模型中，Alice 对有限维共享纯态中属于她的子系统施加由输入决定的局部酉变换，再将该系统发送给 Bob。Bob 对两个子系统进行联合测量。每个输入所对应的传输消息的真空态占据概率至少为 $1-\\omega$。\n\n对于所有这样的通信任务、能量上界及纠缠辅助酉编码策略，是否总存在一个无共享纠缠的量子制备与测量策略，允许共享经典随机性，满足同样的逐输入能量约束，并达到至少相同的分数？",
+          "title": "Roch i Carceller 与 Tavakoli 关于能量受限量子通信中酉编码的问题",
+          "value": "该问题考察概率性比特传输的无优势结论能否推广到低能量区间的一般线性任务。若命题被否证，则即使使用可逆局部编码并具有严格的真空态占据概率约束，共享纠缠仍可成为通信资源。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Carles Roch i Carceller",
+          "Armin Tavakoli"
+        ],
+        "locator": "arXiv:2510.27473v1. §VI, Discussion, p. 9, “Whether unitary encoding remains resourceless for general tasks is an interesting open problem.” Models in §II A–B, Eqs. (1)–(5), pp. 2–3. Linear tasks in §III, Eq. (10), p. 3. Unitary encoding and the two-input result in §IV A, Eq. (19) and Result 4, p. 5.",
+        "path": "README.md",
+        "prior_credit": "Roch i Carceller and Tavakoli prove no unitary-encoding advantage for probabilistic transmission of a bit (Result 4, p. 5). The TrureTuring project refutes the general low-energy claim at commit 60e05b8f00446405fcf3d4251896a4c004852ef7 in D5.S3.Quantum.Entanglement.EnergyRestrictedUnitaryEncodingRefutation.result. Its four-message strategy at $\\omega=288/625$ attains $2401/2500$, while every strategy without shared entanglement in the formal QC model has score at most $1/4+\\sqrt{288/625}<93/100$.",
+        "revision": "159f8a576afc787b948216312700ba2b85385b7c",
+        "sha256": "b76294f2bcf98c5aaa92a7504004f92fe6825f1c81497fdaef6144701dd5831b"
+      },
+      "state": "preparing",
+      "target_digest": "9bed7747bcdcfe4c942b67ed1203f08d4dbd3d42ff4faa8ce5f9ada932507842"
+    }
+  }
 }
