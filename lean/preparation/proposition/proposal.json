@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $X,Y,B$ be finite sets of Alice's inputs, Bob's measurement settings and Bob's possible outcomes, respectively. For any real coefficients $c_{bxy}$, the linear communication task has score\n$$\nW(p)=\\sum_{b\\in B}\\sum_{x\\in X}\\sum_{y\\in Y}c_{bxy}\\,p(b\\mid x,y).\n$$",
+      "id": "finite-linear-task",
+      "lean_fragment": "noncomputable def EnergyRestrictedEncoding.taskValue {X Y B : Type} [Fintype X] [Fintype Y] [Fintype B]\n    (c p : B → X → Y → ℝ) : ℝ := ∑ b, ∑ x, ∑ y, c b x y * p b x y",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Fix an energy bound $0\\leq\\omega<1/2$. In the entanglement-assisted model, Alice encodes her input with a local unitary applied to her share of a finite-dimensional shared pure state and sends that system to Bob. Bob measures both subsystems. Each transmitted message has vacuum population at least $1-\\omega$.",
+      "id": "energy-interval",
+      "lean_fragment": "  ∀ (X Y B : Type) [Fintype X] [Fintype Y] [Fintype B]\n    (c : B → X → Y → ℝ) (ω : ℝ), 0 ≤ ω → ω < 1 / 2 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the unitary model choose dimensions $d_A,d_B\\geq 1$, a unit vector $\\Psi\\in\\mathbb{C}^{d_A}\\otimes\\mathbb{C}^{d_B}$, unitaries $U_x$ on Alice's subsystem and, for every $y$, a joint POVM $(M_{b\\mid y})_{b\\in B}$ with positive semidefinite effects summing to the identity. Put $\\phi_x=(U_x\\otimes I)\\Psi$. Then\n$$\np_U(b\\mid x,y)=\\langle\\phi_x,M_{b\\mid y}\\phi_x\\rangle,\\qquad",
+      "id": "shared-pure-state-unitaries-and-joint-measurements",
+      "lean_fragment": "def EnergyRestrictedEncoding.IsPOVM {n B : Type} [Fintype n] [DecidableEq n] [Fintype B]\n    (M : B → Matrix n n ℂ) : Prop :=\n  (∀ b, (M b).PosSemidef) ∧ ∑ b, M b = 1\n\n/-- A shared unit vector, local unitary encodings, and joint POVMs. -/\ndef EnergyRestrictedEncoding.UnitaryStrategy {X Y B : Type} [Fintype B] {dA dB : ℕ}\n    (Ψ : Fin dA × Fin dB → ℂ) (_U : X → unitaryGroup (Fin dA) ℂ)\n    (M : Y → B → Matrix (Fin dA × Fin dB) (Fin dA × Fin dB) ℂ) : Prop :=\n  (∑ i, Complex.normSq (Ψ i)) = 1 ∧ ∀ y, EnergyRestrictedEncoding.IsPOVM (M y)\n\n/-- Alice acts on her factor and transmits it to Bob. -/\nnoncomputable def EnergyRestrictedEncoding.encoded {X : Type} {dA dB : ℕ}\n    (Ψ : Fin dA × Fin dB → ℂ)\n    (U : X → unitaryGroup (Fin dA) ℂ) (x : X) : Fin dA × Fin dB → ℂ :=\n  ((U x : Matrix (Fin dA) (Fin dA) ℂ) ⊗ₖ (1 : Matrix (Fin dB) (Fin dB) ℂ)) *ᵥ Ψ\n\n/-- The Born probability of an outcome of the joint measurement. -/\nnoncomputable def EnergyRestrictedEncoding.unitaryProb {X Y B : Type} {dA dB : ℕ}\n    (Ψ : Fin dA × Fin dB → ℂ)\n    (U : X → unitaryGroup (Fin dA) ℂ)\n    (M : Y → B → Matrix (Fin dA × Fin dB) (Fin dA × Fin dB) ℂ)\n    (b : B) (x : X) (y : Y) : ℝ :=\n  (star (EnergyRestrictedEncoding.encoded Ψ U x) ⬝ᵥ (M y b *ᵥ EnergyRestrictedEncoding.encoded Ψ U x)).re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\np_U(b\\mid x,y)=\\langle\\phi_x,M_{b\\mid y}\\phi_x\\rangle,\\qquad\n\\sum_{j=0}^{d_B-1}|\\phi_x(0,j)|^2\\geq 1-\\omega\\quad(\\forall x\\in X).\n$$\nHere the vacuum is the basis vector $|0\\rangle$ of Alice's transmitted system. The energy restriction is on the transmitted subsystem only.",
+      "id": "assisted-vacuum-population",
+      "lean_fragment": "noncomputable def EnergyRestrictedEncoding.unitaryVacuum {X : Type} {dA dB : ℕ} [NeZero dA]\n    (Ψ : Fin dA × Fin dB → ℂ) (U : X → unitaryGroup (Fin dA) ℂ) (x : X) : ℝ :=\n  ∑ j, ‖EnergyRestrictedEncoding.encoded Ψ U x (0, j)‖ ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For the unassisted strategy, allow an arbitrary complex Hilbert space $H$ with a unit vacuum vector $v$, and a shared random index $\\lambda$ with nonnegative weights $q_\\lambda$ summing to one, independent of the inputs. For each $\\lambda,x$ the mixed message is represented by an ensemble of unit vectors $\\psi_{\\lambda x k}\\in H$ with nonnegative weights $r_{\\lambda x k}$ summing to one over $k$. For each $\\lambda,y$, Bob has bounded positive measurement effects $N_{\\lambda y b}$ on $H$ with $\\sum_b N_{\\lambda y b}=I$. The probabilities and energy bound are",
+      "id": "unassisted-strategy",
+      "lean_fragment": "def EnergyRestrictedEncoding.QCStrategy {X Y B H L K : Type} [Fintype B] [NormedAddCommGroup H]\n    [InnerProductSpace ℂ H] [CompleteSpace H] (vac : H) (q : L → ℝ)\n    (p : L → X → K → ℝ) (ψ : L → X → K → H)\n    (N : L → Y → B → (H →L[ℂ] H)) : Prop :=\n  ‖vac‖ = 1 ∧ (∀ l, 0 ≤ q l) ∧ HasSum q 1 ∧\n    (∀ l x k, 0 ≤ p l x k) ∧ (∀ l x, HasSum (p l x) 1) ∧\n    (∀ l x k, ‖ψ l x k‖ = 1) ∧\n    ∀ l y, (∀ b, 0 ≤ N l y b) ∧ ∑ b, N l y b = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\np_{QC}(b\\mid x,y)=\\sum_\\lambda q_\\lambda\\sum_k r_{\\lambda x k}\\,\\langle\\psi_{\\lambda x k},N_{\\lambda y b}\\psi_{\\lambda x k}\\rangle,\n$$",
+      "id": "unassisted-born-probability",
+      "lean_fragment": "noncomputable def EnergyRestrictedEncoding.qcProb {X Y B H L K : Type}\n    [NormedAddCommGroup H] [InnerProductSpace ℂ H]\n    (q : L → ℝ) (p : L → X → K → ℝ) (ψ : L → X → K → H)\n    (N : L → Y → B → (H →L[ℂ] H)) (b : B) (x : X) (y : Y) : ℝ :=\n  ∑' l, q l * ∑' k, p l x k * (⟪ψ l x k, N l y b (ψ l x k)⟫_ℂ).re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\sum_\\lambda q_\\lambda\\sum_k r_{\\lambda x k}|\\langle v,\\psi_{\\lambda x k}\\rangle|^2\\geq 1-\\omega\\quad(\\forall x\\in X).\n$$\nThe ensemble and shared randomness index sets may be arbitrary discrete sets with summable weights. The same energy bound is imposed after averaging over both distributions. The requested comparison is $W(p_U)\\leq W(p_{QC})$.",
+      "id": "unassisted-vacuum-population",
+      "lean_fragment": "noncomputable def EnergyRestrictedEncoding.qcVacuum {X H L K : Type}\n    [NormedAddCommGroup H] [InnerProductSpace ℂ H]\n    (vac : H) (q : L → ℝ) (p : L → X → K → ℝ) (ψ : L → X → K → H) (x : X) : ℝ :=\n  ∑' l, q l * ∑' k, p l x k * ‖⟪vac, ψ l x k⟫_ℂ‖ ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every such task, energy bound and entanglement-assisted unitary strategy, does there exist a quantum prepare-and-measure strategy without shared entanglement, with shared classical randomness allowed, satisfying the same per-input energy bound and achieving a score at least as high?",
+      "id": "universal-domination-question",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (X Y B : Type) [Fintype X] [Fintype Y] [Fintype B]\n    (c : B → X → Y → ℝ) (ω : ℝ), 0 ≤ ω → ω < 1 / 2 →\n    ∀ (dA dB : ℕ) [NeZero dA] (Ψ : Fin dA × Fin dB → ℂ)\n      (U : X → unitaryGroup (Fin dA) ℂ)\n      (M : Y → B → Matrix (Fin dA × Fin dB) (Fin dA × Fin dB) ℂ),\n      EnergyRestrictedEncoding.UnitaryStrategy Ψ U M →\n      (∀ x, 1 - ω ≤ EnergyRestrictedEncoding.unitaryVacuum Ψ U x) →\n      ∃ (H : Type) (_ : NormedAddCommGroup H) (_ : InnerProductSpace ℂ H)\n        (_ : CompleteSpace H) (vac : H) (L K : Type) (q : L → ℝ)\n        (p : L → X → K → ℝ) (ψ : L → X → K → H)\n        (N : L → Y → B → (H →L[ℂ] H)),\n        EnergyRestrictedEncoding.QCStrategy vac q p ψ N ∧\n          (∀ x, 1 - ω ≤ EnergyRestrictedEncoding.qcVacuum vac q p ψ x) ∧\n          EnergyRestrictedEncoding.taskValue c (EnergyRestrictedEncoding.unitaryProb Ψ U M) ≤\n            EnergyRestrictedEncoding.taskValue c (EnergyRestrictedEncoding.qcProb q p ψ N)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-159f8a576afc787b948216312700ba2b85385b7c",
+  "reading": {
+    "en": {
+      "contribution": "The target makes the low-energy reading in issue #17895 precise for arbitrary finite linear tasks, with joint measurements on the assisted side and mixed messages and shared classical randomness in the comparator.",
+      "credit": "Carles Roch i Carceller and Armin Tavakoli pose the general task question in arXiv:2510.27473v1, Section VI, p. 9. TrureTuring supplies the later four-message refutation at the fixed revision 60e05b8f00446405fcf3d4251896a4c004852ef7.",
+      "motivation": "Result 4 establishes that local unitary encoding of a shared pure state yields no entanglement advantage for probabilistic bit transmission. Section VI asks whether the same conclusion holds for general tasks.",
+      "statement": "Let $X,Y,B$ be finite sets of Alice's inputs, Bob's measurement settings and Bob's possible outcomes, respectively. For any real coefficients $c_{bxy}$, the linear communication task has score\n$$\nW(p)=\\sum_{b\\in B}\\sum_{x\\in X}\\sum_{y\\in Y}c_{bxy}\\,p(b\\mid x,y).\n$$\nFix an energy bound $0\\leq\\omega<1/2$. In the entanglement-assisted model, Alice encodes her input with a local unitary applied to her share of a finite-dimensional shared pure state and sends that system to Bob. Bob measures both subsystems. Each transmitted message has vacuum population at least $1-\\omega$.\n\nFor every such task, energy bound and entanglement-assisted unitary strategy, does there exist a quantum prepare-and-measure strategy without shared entanglement, with shared classical randomness allowed, satisfying the same per-input energy bound and achieving a score at least as high?",
+      "title": "Roch i Carceller–Tavakoli question on unitary encoding in energy-restricted quantum communication"
+    },
+    "zh": {
+      "contribution": "冻结命题采用档案 #17895 的低能量范围，以所有有限线性任务为量化对象。纠缠辅助端允许联合测量，无纠缠比较端允许混合态消息与共享经典随机性。",
+      "credit": "Carles Roch i Carceller 与 Armin Tavakoli 在 arXiv:2510.27473v1 第 VI 节第 9 页提出一般问题。TrureTuring 在固定提交 60e05b8f00446405fcf3d4251896a4c004852ef7 中给出四消息反例。",
+      "motivation": "论文 Result 4 证明共享纯态的局部酉编码在概率性比特传输中没有纠缠优势。作者在第 VI 节追问这一结论能否推广到一般任务。",
+      "statement": "设 $X,Y,B$ 分别为 Alice 的输入、Bob 的测量设置和 Bob 的可能输出所构成的有限集合。对任意实系数 $c_{bxy}$，线性通信任务的分数定义为\n$$\nW(p)=\\sum_{b\\in B}\\sum_{x\\in X}\\sum_{y\\in Y}c_{bxy}\\,p(b\\mid x,y).\n$$\n固定能量上界 $0\\leq\\omega<1/2$。在纠缠辅助模型中，Alice 对有限维共享纯态中属于她的子系统施加由输入决定的局部酉变换，再将该系统发送给 Bob。Bob 对两个子系统进行联合测量。每个输入所对应的传输消息的真空态占据概率至少为 $1-\\omega$。\n\n对于所有这样的通信任务、能量上界及纠缠辅助酉编码策略，是否总存在一个无共享纠缠的量子制备与测量策略，允许共享经典随机性，满足同样的逐输入能量约束，并达到至少相同的分数？",
+      "title": "Roch i Carceller 与 Tavakoli 关于能量受限量子通信中酉编码的问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-041646-1A4B-energy-restricted-unitary-encoding",
+  "review_scope": {
+    "boundary_cases": "The interval admits zero and excludes one half. The normalized shared vector rules out zero Bob dimension. Empty finite task domains are interpreted via finite sums and the stated strategy validity conditions.",
+    "correspondence": {
+      "conclusion": "Each admissible assisted strategy is required to admit a QC strategy at the same energy with score at least as large for the same real coefficient array.",
+      "correspondence": "Finite matrix Born expectations implement the assisted model. Bounded positive operators and summable weighted pure-state decompositions implement the comparator with its averaged vacuum population.",
+      "definitions": "Sections II A–B, Eqs. (1)–(5), give the two prepare-and-measure models. Eq. (10) gives the score. Section IV A, Eq. (19), gives the local unitary encoding of a shared pure state.",
+      "hypotheses": "The target ranges over finite tasks, energy in [0, 1/2), and admissible finite-dimensional pure-state local-unitary strategies. Each strategy’s energy bound applies per input.",
+      "reviewer": "site-review-7QnNNupqTBEno6i2KeUVE0BnWjrgGuGzCGW-ylZXDl0",
+      "scope": "The fixed claim uses the archive’s strict half-energy cutoff, finite-dimensional assisted strategy and discrete shared randomness. The paper’s Result 4 covers probabilistic bit transmission. A finite-dimensional counterexample also answers the source’s general task question.",
+      "source_statement": "Section VI, p. 9 asks whether unitary encoding remains resourceless for general tasks. Issue #17895 registers the low-energy precise formulation frozen here."
+    },
+    "dependencies": "The manuscript uses the equations and scope from the pinned paper and issue archive. The frozen Lean target imports Mathlib for matrix and Hilbert-space notions. The fixed TrureTuring result is cited for the later refutation.",
+    "domains": "Inputs, settings and outcomes are finite. The assisted parties have finite positive dimensions on valid strategies. QC uses a complete complex Hilbert space and arbitrary discrete summation types.",
+    "nonvacuity": "Vacuum messages and deterministic POVMs give simple valid strategies when an outcome is available. The fixed four-message counterexample instantiates a nonempty task and an admissible assisted strategy within the open upper energy endpoint.",
+    "preparer": "site-publication-159f8a576afc787b948216312700ba2b85385b7c",
+    "reviewer": "site-review-7QnNNupqTBEno6i2KeUVE0BnWjrgGuGzCGW-ylZXDl0",
+    "source_sha256": "b76294f2bcf98c5aaa92a7504004f92fe6825f1c81497fdaef6144701dd5831b",
+    "target_digest": "9bed7747bcdcfe4c942b67ed1203f08d4dbd3d42ff4faa8ce5f9ada932507842"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Carles Roch i Carceller",
+      "Armin Tavakoli"
+    ],
+    "locator": "arXiv:2510.27473v1. §VI, Discussion, p. 9, “Whether unitary encoding remains resourceless for general tasks is an interesting open problem.” Models in §II A–B, Eqs. (1)–(5), pp. 2–3. Linear tasks in §III, Eq. (10), p. 3. Unitary encoding and the two-input result in §IV A, Eq. (19) and Result 4, p. 5.",
+    "path": "README.md",
+    "prior_credit": "Roch i Carceller and Tavakoli prove no unitary-encoding advantage for probabilistic transmission of a bit (Result 4, p. 5). The TrureTuring project refutes the general low-energy claim at commit 60e05b8f00446405fcf3d4251896a4c004852ef7 in D5.S3.Quantum.Entanglement.EnergyRestrictedUnitaryEncodingRefutation.result. Its four-message strategy at $\\omega=288/625$ attains $2401/2500$, while every strategy without shared entanglement in the formal QC model has score at most $1/4+\\sqrt{288/625}<93/100$.",
+    "revision": "159f8a576afc787b948216312700ba2b85385b7c",
+    "sha256": "b76294f2bcf98c5aaa92a7504004f92fe6825f1c81497fdaef6144701dd5831b"
+  },
+  "source_digest": "b76294f2bcf98c5aaa92a7504004f92fe6825f1c81497fdaef6144701dd5831b",
+  "sources": {
+    "README.md": {
+      "sha256": "b76294f2bcf98c5aaa92a7504004f92fe6825f1c81497fdaef6144701dd5831b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen _root_.Matrix\nopen scoped BigOperators ComplexOrder MatrixOrder Kronecker InnerProductSpace\n\n/-- A positive operator valued measurement on a finite-dimensional space. -/\ndef EnergyRestrictedEncoding.IsPOVM {n B : Type} [Fintype n] [DecidableEq n] [Fintype B]\n    (M : B → Matrix n n ℂ) : Prop :=\n  (∀ b, (M b).PosSemidef) ∧ ∑ b, M b = 1\n\n/-- A shared unit vector, local unitary encodings, and joint POVMs. -/\ndef EnergyRestrictedEncoding.UnitaryStrategy {X Y B : Type} [Fintype B] {dA dB : ℕ}\n    (Ψ : Fin dA × Fin dB → ℂ) (_U : X → unitaryGroup (Fin dA) ℂ)\n    (M : Y → B → Matrix (Fin dA × Fin dB) (Fin dA × Fin dB) ℂ) : Prop :=\n  (∑ i, Complex.normSq (Ψ i)) = 1 ∧ ∀ y, EnergyRestrictedEncoding.IsPOVM (M y)\n\n/-- Alice acts on her factor and transmits it to Bob. -/\nnoncomputable def EnergyRestrictedEncoding.encoded {X : Type} {dA dB : ℕ}\n    (Ψ : Fin dA × Fin dB → ℂ)\n    (U : X → unitaryGroup (Fin dA) ℂ) (x : X) : Fin dA × Fin dB → ℂ :=\n  ((U x : Matrix (Fin dA) (Fin dA) ℂ) ⊗ₖ (1 : Matrix (Fin dB) (Fin dB) ℂ)) *ᵥ Ψ\n\n/-- The Born probability of an outcome of the joint measurement. -/\nnoncomputable def EnergyRestrictedEncoding.unitaryProb {X Y B : Type} {dA dB : ℕ}\n    (Ψ : Fin dA × Fin dB → ℂ)\n    (U : X → unitaryGroup (Fin dA) ℂ)\n    (M : Y → B → Matrix (Fin dA × Fin dB) (Fin dA × Fin dB) ℂ)\n    (b : B) (x : X) (y : Y) : ℝ :=\n  (star (EnergyRestrictedEncoding.encoded Ψ U x) ⬝ᵥ (M y b *ᵥ EnergyRestrictedEncoding.encoded Ψ U x)).re\n\n/-- The vacuum population of Alice's reduced message. -/\nnoncomputable def EnergyRestrictedEncoding.unitaryVacuum {X : Type} {dA dB : ℕ} [NeZero dA]\n    (Ψ : Fin dA × Fin dB → ℂ) (U : X → unitaryGroup (Fin dA) ℂ) (x : X) : ℝ :=\n  ∑ j, ‖EnergyRestrictedEncoding.encoded Ψ U x (0, j)‖ ^ 2\n\n/-- Density messages represented by ensembles on any complex Hilbert space, with arbitrary\n    discrete shared randomness and bounded positive-operator-valued measurements. -/\ndef EnergyRestrictedEncoding.QCStrategy {X Y B H L K : Type} [Fintype B] [NormedAddCommGroup H]\n    [InnerProductSpace ℂ H] [CompleteSpace H] (vac : H) (q : L → ℝ)\n    (p : L → X → K → ℝ) (ψ : L → X → K → H)\n    (N : L → Y → B → (H →L[ℂ] H)) : Prop :=\n  ‖vac‖ = 1 ∧ (∀ l, 0 ≤ q l) ∧ HasSum q 1 ∧\n    (∀ l x k, 0 ≤ p l x k) ∧ (∀ l x, HasSum (p l x) 1) ∧\n    (∀ l x k, ‖ψ l x k‖ = 1) ∧\n    ∀ l y, (∀ b, 0 ≤ N l y b) ∧ ∑ b, N l y b = 1\n\n/-- Shared randomness and each message ensemble average the Born probabilities. -/\nnoncomputable def EnergyRestrictedEncoding.qcProb {X Y B H L K : Type}\n    [NormedAddCommGroup H] [InnerProductSpace ℂ H]\n    (q : L → ℝ) (p : L → X → K → ℝ) (ψ : L → X → K → H)\n    (N : L → Y → B → (H →L[ℂ] H)) (b : B) (x : X) (y : Y) : ℝ :=\n  ∑' l, q l * ∑' k, p l x k * (⟪ψ l x k, N l y b (ψ l x k)⟫_ℂ).re\n\n/-- The energy constraint averages vacuum populations over both distributions. -/\nnoncomputable def EnergyRestrictedEncoding.qcVacuum {X H L K : Type}\n    [NormedAddCommGroup H] [InnerProductSpace ℂ H]\n    (vac : H) (q : L → ℝ) (p : L → X → K → ℝ) (ψ : L → X → K → H) (x : X) : ℝ :=\n  ∑' l, q l * ∑' k, p l x k * ‖⟪vac, ψ l x k⟫_ℂ‖ ^ 2\n\n/-- An arbitrary finite linear communication task. -/\nnoncomputable def EnergyRestrictedEncoding.taskValue {X Y B : Type} [Fintype X] [Fintype Y] [Fintype B]\n    (c p : B → X → Y → ℝ) : ℝ := ∑ b, ∑ x, ∑ y, c b x y * p b x y\n\n/-- Unitary entanglement assistance would be resourceless for every finite task. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (X Y B : Type) [Fintype X] [Fintype Y] [Fintype B]\n    (c : B → X → Y → ℝ) (ω : ℝ), 0 ≤ ω → ω < 1 / 2 →\n    ∀ (dA dB : ℕ) [NeZero dA] (Ψ : Fin dA × Fin dB → ℂ)\n      (U : X → unitaryGroup (Fin dA) ℂ)\n      (M : Y → B → Matrix (Fin dA × Fin dB) (Fin dA × Fin dB) ℂ),\n      EnergyRestrictedEncoding.UnitaryStrategy Ψ U M →\n      (∀ x, 1 - ω ≤ EnergyRestrictedEncoding.unitaryVacuum Ψ U x) →\n      ∃ (H : Type) (_ : NormedAddCommGroup H) (_ : InnerProductSpace ℂ H)\n        (_ : CompleteSpace H) (vac : H) (L K : Type) (q : L → ℝ)\n        (p : L → X → K → ℝ) (ψ : L → X → K → H)\n        (N : L → Y → B → (H →L[ℂ] H)),\n        EnergyRestrictedEncoding.QCStrategy vac q p ψ N ∧\n          (∀ x, 1 - ω ≤ EnergyRestrictedEncoding.qcVacuum vac q p ψ x) ∧\n          EnergyRestrictedEncoding.taskValue c (EnergyRestrictedEncoding.unitaryProb Ψ U M) ≤\n            EnergyRestrictedEncoding.taskValue c (EnergyRestrictedEncoding.qcProb q p ψ N)\n",
+    "state": "preparing",
+    "target_digest": "9bed7747bcdcfe4c942b67ed1203f08d4dbd3d42ff4faa8ce5f9ada932507842"
+  },
+  "target_id": "proposition"
+}

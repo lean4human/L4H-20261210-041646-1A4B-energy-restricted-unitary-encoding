@@ -24,6 +24,30 @@
           "value": "该问题考察概率性比特传输的无优势结论能否推广到低能量区间的一般线性任务。若命题被否证，则即使使用可逆局部编码并具有严格的真空态占据概率约束，共享纠缠仍可成为通信资源。"
         }
       },
+      "review": {
+        "boundary_cases": "The interval admits zero and excludes one half. The normalized shared vector rules out zero Bob dimension. Empty finite task domains are interpreted via finite sums and the stated strategy validity conditions.",
+        "correspondence": {
+          "conclusion": "Each admissible assisted strategy is required to admit a QC strategy at the same energy with score at least as large for the same real coefficient array.",
+          "correspondence": "Finite matrix Born expectations implement the assisted model. Bounded positive operators and summable weighted pure-state decompositions implement the comparator with its averaged vacuum population.",
+          "definitions": "Sections II A–B, Eqs. (1)–(5), give the two prepare-and-measure models. Eq. (10) gives the score. Section IV A, Eq. (19), gives the local unitary encoding of a shared pure state.",
+          "hypotheses": "The target ranges over finite tasks, energy in [0, 1/2), and admissible finite-dimensional pure-state local-unitary strategies. Each strategy’s energy bound applies per input.",
+          "reviewer": "site-review-7QnNNupqTBEno6i2KeUVE0BnWjrgGuGzCGW-ylZXDl0",
+          "scope": "The fixed claim uses the archive’s strict half-energy cutoff, finite-dimensional assisted strategy and discrete shared randomness. The paper’s Result 4 covers probabilistic bit transmission. A finite-dimensional counterexample also answers the source’s general task question.",
+          "source_statement": "Section VI, p. 9 asks whether unitary encoding remains resourceless for general tasks. Issue #17895 registers the low-energy precise formulation frozen here."
+        },
+        "dependencies": "The manuscript uses the equations and scope from the pinned paper and issue archive. The frozen Lean target imports Mathlib for matrix and Hilbert-space notions. The fixed TrureTuring result is cited for the later refutation.",
+        "domains": "Inputs, settings and outcomes are finite. The assisted parties have finite positive dimensions on valid strategies. QC uses a complete complex Hilbert space and arbitrary discrete summation types.",
+        "evidence": {
+          "audit_sha256": "2549b7b2d38b27b7627ee474920f51e8b5ceb0b4515ed7289067a47f7c9bfa95",
+          "owner_pull_request": 1,
+          "proposal_sha256": "35c81f4028b2590734ce5809c04c149efa73aa03849fb80f354c346a1a1cbf8f"
+        },
+        "nonvacuity": "Vacuum messages and deterministic POVMs give simple valid strategies when an outcome is available. The fixed four-message counterexample instantiates a nonempty task and an admissible assisted strategy within the open upper energy endpoint.",
+        "preparer": "site-publication-159f8a576afc787b948216312700ba2b85385b7c",
+        "reviewer": "site-review-7QnNNupqTBEno6i2KeUVE0BnWjrgGuGzCGW-ylZXDl0",
+        "source_sha256": "b76294f2bcf98c5aaa92a7504004f92fe6825f1c81497fdaef6144701dd5831b",
+        "target_digest": "9bed7747bcdcfe4c942b67ed1203f08d4dbd3d42ff4faa8ce5f9ada932507842"
+      },
       "source": {
         "authors": [
           "Carles Roch i Carceller",
@@ -35,7 +59,7 @@
         "revision": "159f8a576afc787b948216312700ba2b85385b7c",
         "sha256": "b76294f2bcf98c5aaa92a7504004f92fe6825f1c81497fdaef6144701dd5831b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9bed7747bcdcfe4c942b67ed1203f08d4dbd3d42ff4faa8ce5f9ada932507842"
     }
   }
